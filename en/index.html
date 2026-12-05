@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierre-Antoine Laharotte, research scientist</title>
+<meta name="description" content="Connected vehicles, C-ITS, traffic estimation from GPS data and reinforcement learning for traffic control.">
+<meta property="og:title" content="Pierre-Antoine Laharotte">
+<meta property="og:description" content="Connected vehicles, C-ITS, traffic estimation from GPS data and reinforcement learning for traffic control.">
+<link rel="canonical" href="https://pa-laharotte.github.io//en/">
+<link rel="alternate" hreflang="fr" href="https://pa-laharotte.github.io//"><link rel="alternate" hreflang="en" href="https://pa-laharotte.github.io//en/"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : page de chercheur, sobre et précise ; le contenu scientifique parle.
+   IDEA   : une carte de trafic — quelques positions GPS éparses dont on reconstruit la trajectoire.
+   PICTURE: la trace du bandeau d'accueil : points GPS jaunes, trajectoire reconstruite bleu clair, sur l'indigo EMob-Lab.
+   COLOUR : indigo du logo EMob-Lab (dominante), bleu du site (liens), jaune (accent), fond blanc.
+   TYPE   : serif à empattements pour les titres, sans-serif humaniste pour le texte. */
+:root{color-scheme:light dark;
+  --p:#302880;--p-dark:#181440;--s:#026E9F;--s-light:#8dbed4;--a:#F5B700;
+  --bg:light-dark(#ffffff,#181440);--soft:light-dark(#F1F0F8,color-mix(in srgb,#181440 82%,#fff));
+  --ink:light-dark(#191733,#ebeaf5);--muted:light-dark(#5b5a72,#b4b2cc);--line:light-dark(#dddbe9,#3a3566);
+  --link:light-dark(#026E9F,#8dbed4);--head:light-dark(#302880,#ffffff);
+  --serif:"Source Serif 4",Georgia,"DejaVu Serif",serif;--sans:"Source Sans 3","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:28px;color:var(--head)}
+h3{font-size:21px}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--a);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.soft{background:var(--soft)}
+.muted{color:var(--muted)}.small{font-size:14px}
+.sub-h{font:600 15px var(--sans);color:var(--muted);margin:40px 0 18px}
+.sub-h:first-of-type{margin-top:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.trace{stroke-dashoffset:0!important}.pt{opacity:1!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--p);color:#fff;border-bottom:3px solid var(--a)}
+.nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,18px);flex-wrap:wrap}
+.nav b{font-family:var(--serif);font-weight:600;font-size:18px;margin-right:auto}
+.nav a{color:#fff;text-decoration:none;font-size:15px;opacity:.85;padding:6px 0}
+.nav a:hover{opacity:1;text-decoration:underline}
+.nav .lang{opacity:1;border:1.5px solid var(--a);color:var(--a);border-radius:999px;padding:4px 12px;font-weight:600;font-size:14px}
+.nav .lang:hover{background:var(--a);color:var(--p);text-decoration:none}
+@media(max-width:1000px){.nav{position:static}.nav .wrap{gap:4px 16px}}
+@media(max-width:600px){.nav b{order:-2;flex-basis:calc(100% - 70px)}.nav .lang{order:-1;margin-left:auto}}@media(max-width:440px){.lab .aff{border-left:0;padding-left:0}}
+</style>
+<nav class="nav" aria-label="Sections"><div class="wrap">
+  <b>Pierre-Antoine Laharotte</b>
+  <a href="#parcours">Career</a><a href="#projets">Projects</a><a href="#enseignements">Teaching</a><a href="#encadrement">Supervision</a><a href="#publications">Publications</a><a href="#rayonnement">Service</a><a href="#cv">CV</a>
+  <a class="lang" href="../" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
+</div></nav>
+
+<style>
+.hero{background:var(--p);color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.who{padding-bottom:clamp(36px,5vw,72px)}
+.portrait{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--a);display:block;margin-bottom:24px}
+.mono{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--p) 70%,#fff);border:3px solid var(--a);font:600 40px var(--serif);margin-bottom:24px}
+.hero h1{font-size:clamp(40px,5.2vw,64px);line-height:1.02;letter-spacing:-.01em}
+.role{font-size:22px;margin:14px 0 12px}
+.lab{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.lab img{height:44px;width:auto;display:block}
+.lab .aff{margin:0;opacity:.85;padding-left:16px;border-left:1px solid rgba(255,255,255,.35);font-size:15px;line-height:1.4}
+.statut{font-size:14px;opacity:.7;margin:14px 0 0}
+.ids{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.ids a{display:inline-block;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-size:15px}
+.ids a:hover{border-color:var(--a)}
+.contact{margin-top:14px;font-size:15px;opacity:.85}
+.metrics{display:flex;gap:28px;margin-top:22px}
+.metrics div{font-size:14px;opacity:.85}.metrics strong{display:block;font:600 28px var(--serif);color:var(--a)}
+.fig{position:relative;min-height:400px;align-self:stretch;margin-right:calc(-1 * max(5vw,18px) + 8px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.trace{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s .5s ease-out forwards}
+.pt{opacity:0;animation:pop .4s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.who{padding-bottom:0}.fig{min-height:240px}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div class="who">
+<img class="portrait" src="../assets/photo.jpg" alt="Photo of Pierre-Antoine Laharotte">    <h1>Pierre-Antoine<br>Laharotte</h1>
+    <p class="role">Research scientist</p>
+    <div class="lab">
+<a href="https://emob-lab.eu" rel="noopener"><img src="../assets/logos/emob-lab-blanc.png" alt="EMob-Lab, Energy &amp; Mobility Laboratory"></a>      <p class="aff">Université Gustave Eiffel, ENTPE<br>Lyon</p>
+    </div>
+<p class="statut">Ingénieur des Travaux Publics de l&#39;État (ITPE, French state civil engineer), class 58</p><ul class="ids"><li><a href="https://cv.hal.science/pierre-antoine-laharotte" rel="noopener">HAL</a></li><li><a href="https://scholar.google.com/citations?user=zg0U0oYAAAAJ" rel="noopener">Google Scholar</a></li><li><a href="https://orcid.org/0000-0002-5826-897X" rel="noopener">ORCID</a></li></ul>  </div>
+  <div class="fig" role="img" aria-label="Illustration: sparse GPS positions along a road and the reconstructed trajectory">
+    <svg viewBox="0 0 600 360" preserveAspectRatio="xMaxYMax meet">
+      <path d="M30,300 C150,300 170,170 290,170 C410,170 430,70 570,70" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="44" stroke-linecap="round"/>
+      <path d="M30,300 C150,300 170,170 290,170 C410,170 430,70 570,70" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5" stroke-dasharray="10 12"/>
+      <path class="trace" d="M30,300 C150,300 170,170 290,170 C410,170 430,70 570,70" fill="none" stroke="#8dbed4" stroke-width="4" stroke-linecap="round"/>
+      <circle class="pt" style="animation-delay:0.0s" cx="59.6" cy="285.7" r="11.5" fill="#F5B700" fill-opacity=".2"/>
+      <circle class="pt" style="animation-delay:0.0s" cx="59.6" cy="285.7" r="4.5" fill="#F5B700"/>
+      <circle class="pt" style="animation-delay:0.15s" cx="82.2" cy="293.2" r="12.5" fill="#F5B700" fill-opacity=".2"/>
+      <circle class="pt" style="animation-delay:0.15s" cx="82.2" cy="293.2" r="5.5" fill="#F5B700"/>
+      <circle class="pt" style="animation-delay:0.45s" cx="156.2" cy="216.1" r="11.5" fill="#F5B700" fill-opacity=".2"/>
+      <circle class="pt" style="animation-delay:0.45s" cx="156.2" cy="216.1" r="4.5" fill="#F5B700"/>
+      <circle class="pt" style="animation-delay:0.6s" cx="217.0" cy="202.5" r="12.5" fill="#F5B700" fill-opacity=".2"/>
+      <circle class="pt" style="animation-delay:0.6s" cx="217.0" cy="202.5" r="5.5" fill="#F5B700"/>
+      <circle class="pt" style="animation-delay:0.75s" cx="235.8" cy="186.2" r="13.5" fill="#F5B700" fill-opacity=".2"/>
+      <circle class="pt" style="animation-delay:0.75s" cx="235.8" cy="186.2" r="6.5" fill="#F5B700"/>
+      <circle class="pt" style="animation-delay:1.05s" cx="345.4" cy="172.6" r="12.5" fill="#F5B700" fill-opacity=".2"/>
+      <circle class="pt" style="animation-delay:1.05s" cx="345.4" cy="172.6" r="5.5" fill="#F5B700"/>
+      <circle class="pt" style="animation-delay:1.2s" cx="397.0" cy="138.5" r="13.5" fill="#F5B700" fill-opacity=".2"/>
+      <circle class="pt" style="animation-delay:1.2s" cx="397.0" cy="138.5" r="6.5" fill="#F5B700"/>
+      <circle class="pt" style="animation-delay:1.5s" cx="482.1" cy="77.4" r="12.5" fill="#F5B700" fill-opacity=".2"/>
+      <circle class="pt" style="animation-delay:1.5s" cx="482.1" cy="77.4" r="5.5" fill="#F5B700"/>
+      <circle class="pt" style="animation-delay:1.65s" cx="512.4" cy="82.0" r="13.5" fill="#F5B700" fill-opacity=".2"/>
+      <circle class="pt" style="animation-delay:1.65s" cx="512.4" cy="82.0" r="6.5" fill="#F5B700"/>
+    </svg>
+  </div>
+</div></header>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.about .txt{max-width:68ch;font-size:19px}
+.about .txt p:first-child{margin-top:0}
+.resp{border-left:3px solid var(--a);padding-left:22px}
+.resp h3{font-size:18px;margin-bottom:12px;color:var(--head)}
+.resp ul{margin:0;padding-left:18px}.resp li{margin-bottom:8px}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="apropos" aria-label="About"><div class="wrap">
+  <div class="txt"><p>I work on connected vehicles, both as <strong>sensors</strong> of traffic and as <strong>actuators</strong> of its control. My research covers learning-based estimation of traffic indicators from sparse data (floating car data, CAM messages), traffic control with reinforcement learning, traffic management methods suited to V2X / C-ITS environments, and impact assessment of cooperative services and automated vehicles.</p>
+<p>The common thread is <strong>informational frugality</strong>: extracting rich traffic knowledge from sparse, imperfect data rather than relying on dense networks of fixed sensors.</p>
+<p>I coordinate the ANR JCJC project C-SINBADS and co-lead, with Rim Slama Salmi, the reinforcement learning research line of the laboratory.</p></div>
+  <div class="resp"><h3>Responsibilities</h3><ul><li>Coordinator of the ANR JCJC project C-SINBADS</li><li>Contribute to the laboratory's reinforcement learning research line</li><li>Head of the "Digital and Data Sciences" teaching unit (ENTPE) and of the VEA and MoCoM courses</li></ul></div>
+</div></section>
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.tl h3{font:600 15px var(--sans);margin-bottom:18px;color:var(--muted)}
+.tl ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 24px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 0 5px color-mix(in srgb,var(--a) 22%,transparent)}
+.tl .when{font-size:14px;color:var(--muted);white-space:nowrap}
+.tl .what{font-weight:600;font-size:18px;display:block}
+.tl .where{display:block}
+.tl .det{font-size:15px;color:var(--muted);margin-top:4px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="band soft" id="parcours"><div class="wrap">
+  <h2>Career</h2>
+  <div class="cols">
+    <div class="tl"><h3>Professional experience</h3><ol>
+      <li><span class="when">Since April 2020</span>        <span class="what">Research scientist (Chargé de recherche)</span>
+<span class="where"><a href="https://emob-lab.eu" rel="noopener">Université Gustave Eiffel, EMob-Lab (ex-LICIT-ECO7), Lyon-Bron</a></span><div class="det">Connected vehicles and artificial intelligence for traffic control; coordination of and contribution to European (CEF) and national (ANR, ADEME, BPI) projects and research agreements; supervision of PhD students, postdocs and engineers.</div>      </li>
+      <li><span class="when">January 2017 – March 2020</span>        <span class="what">Research engineer</span>
+<span class="where"><a href="https://www.cerema.fr" rel="noopener">Cerema, Mobility Department</a></span><div class="det">Led the topic "new data collection and survey methods" based on mobile phone data and connected vehicle traces (origin–destination matrices, cordon surveys). Followed the development of the four-step multimodal models of Greater Geneva (MMT) and Auvergne-Rhône-Alpes (MMR).</div>      </li>
+      <li><span class="when">October 2013 – December 2016</span>        <span class="what">PhD candidate</span>
+<span class="where">LICIT (UMR IFSTTAR – ENTPE), Lyon-Bron</span><div class="det">Short-term road traffic forecasting with statistical learning from GPS traces and opportunistic data (FCD, Bluetooth re-identification), applied to the Brisbane (Australia) and Nantes networks.</div>      </li>
+    </ol></div>
+    <div class="tl"><h3>Education</h3><ol>
+      <li><span class="when">2016</span>        <span class="what">PhD in Civil Engineering / Transportation</span>
+<span class="where">Université de Lyon (ENTPE – LICIT)</span><div class="det">"Contributions to short-term, multi-scale and multivariate road traffic forecasting with statistical learning" (in French). Committee — Vincent Aguilera, Liming Chen, Latifa Oukhellou, Philippe Goudal, Romain Billot, Nour-Eddin El Faouzi.</div>      </li>
+      <li><span class="when">2013</span>        <span class="what">Research Master MEGA (Mechanics, Energy, Civil Engineering, Acoustics)</span>
+<span class="where">Université de Lyon</span>      </li>
+      <li><span class="when">2010 – 2013</span>        <span class="what">Engineering degree, ENTPE</span>
+<span class="where"><a href="https://www.entpe.fr" rel="noopener">École Nationale des Travaux Publics de l&#39;État — ITPE civil service track (class 58)</a></span>      </li>
+    </ol></div>
+  </div>
+</div></section>
+
+<style>
+.entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(28px,5vw,64px)}
+.entry{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;padding-top:22px;border-top:1px solid var(--line)}
+.logo{width:64px;height:64px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.logo img{max-width:84%;max-height:84%;object-fit:contain}
+.logo.ini{background:var(--p);color:#fff;font:600 21px var(--serif);border:0;border-bottom:3px solid var(--a)}
+.entry h3 a{color:inherit;text-decoration:none}.entry h3 a:hover{text-decoration:underline}
+.entry .sub{margin:4px 0 0;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px;margin:10px 0 0}
+.meta .live{color:var(--link);font-weight:600}
+.entry .body{font-size:16px}.entry .body p{margin:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.chips li{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.soft .chips li{background:var(--bg)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:15px;font-weight:600}
+.note2{font-size:15px;color:var(--muted);margin:6px 0 0}
+@media(max-width:860px){.entries{grid-template-columns:1fr}}
+@media(max-width:420px){.entry{grid-template-columns:52px minmax(0,1fr)}.logo{width:52px;height:52px}}
+</style>
+<section class="band" id="projets"><div class="wrap">
+  <h2>Projects</h2>
+<h3 class="sub-h">Coordination</h3>
+  <div class="entries"><article class="entry">
+<div class="logo"><img src="../assets/logos/c-sinbads.png" alt="C-SINBADS" loading="lazy"></div>
+  <div>
+    <h3>C-SINBADS</h3>
+<p class="sub">Decentralised, data-frugal traffic control in real connected environments</p>    <p class="meta">
+<span>Coordinator</span><span>French National Research Agency (ANR), Young Researchers programme (JCJC)</span><span class="live">2026 – 2030</span>    </p>
+<div class="body"><p>Decentralised, data-frugal reinforcement learning for traffic control. Three work packages: lane-level traffic monitoring from V2X messages, decentralised reinforcement learning control, and an open-source V2X simulation framework built on SUMO.</p></div><p class="note2">Supervision : 2 PhD students (W. Yousfi, A. Yacheur), 3 postdocs (including N. Reboul, Z. Jin)</p><p class="note2">Partners : LITIS / INSA Rouen, VTI (Suède)</p><ul class="chips"><li>V2X</li><li>CAM</li><li>reinforcement learning</li><li>lane-level estimation</li><li>SUMO</li></ul>  </div>
+</article>
+<article class="entry">
+<div class="logo ini" aria-hidden="true">VI</div>  <div>
+    <h3>VEA International</h3>
+<p class="sub">Autonomous vehicles through the lens of territories, a trinational seminar</p>    <p class="meta">
+<span>Co-lead, with Jean-Pierre Nicolas (LAET, ENTPE)</span><span>Auvergne-Rhône-Alpes Region (SRESRI 2022-2028)</span><span class="live">2024 – 2027</span>    </p>
+<div class="body"><p>International course in which student teams from three countries design autonomous vehicle services suited to local needs: territorial diagnosis, mobility needs, project assessment. Includes a dedicated website, exchange tools and a digital serious game used as an ice-breaker.</p></div><p class="note2">Supervision : 1 postdoc (C. Morhain)</p><p class="note2">Partners : ENTPE, Universidad de Granada, ITESO Guadalajara</p><ul class="chips"><li>teaching</li><li>autonomous vehicles</li><li>international</li></ul><div class="links"><a href="https://vea-seminar-robospectif-serious-game.netlify.app/" rel="noopener">Robospectif serious game</a></div>  </div>
+</article>
+<article class="entry">
+<div class="logo ini" aria-hidden="true">TT</div>  <div>
+    <h3>TT4COOPITS</h3>
+<p class="sub">Spatial inference of a national traffic speed database built from floating car data</p>    <p class="meta">
+<span>Co-lead, with Nour-Eddin El Faouzi</span><span>Research agreement with DGITM (French Ministry of Transport)</span><span class="">2021 – 2025</span>    </p>
+<div class="body"><p>Construction of a national speed database from purchased floating car data and traces from the Coopits app: large-scale map-matching and development of the <code>gpsmatcher</code> package.</p></div><p class="note2">Supervision : 2 postdocs (L. Bonnetain, M. Guillot), 2 research engineers (C. Pierre, R. Derollepot)</p><ul class="chips"><li>FCD</li><li>map-matching</li><li>gpsmatcher</li><li>speed profiles</li></ul>  </div>
+</article>
+<article class="entry">
+<div class="logo ini" aria-hidden="true">EP</div>  <div>
+    <h3>EPICAM</h3>
+<p class="sub">3D model of the Transpolis test tracks and traffic / perception co-simulation</p>    <p class="meta">
+<span>Co-lead, with Dominique Gruyer (Université Gustave Eiffel)</span><span>I-Site FUTURE</span><span class="">April 2021 – October 2022</span>    </p>
+<div class="body"><p>3D model of the Transpolis test tracks and co-simulation between SymuVia (traffic) and SiVIC (perception and sensors).</p></div><ul class="chips"><li>simulation</li><li>SymuVia</li><li>SiVIC</li><li>Transpolis</li></ul>  </div>
+</article>
+</div><h3 class="sub-h">Participation</h3>
+  <div class="entries"><article class="entry">
+<div class="logo ini" aria-hidden="true">SC</div>  <div>
+    <h3><a href="https://c-its.developpement-durable.gouv.fr/projets/scale/" rel="noopener">SCALE</a></h3>
+<p class="sub">C-ITS deployment in Europe, traffic and environmental impact assessment</p>    <p class="meta">
+<span>Lead of the French &#34;Traffic Efficiency and Environmental Impact&#34; working group</span><span>European Union, Connecting Europe Facility (CEF)</span><span class="live">2024 – 2028</span>    </p>
+<div class="body"><p>Methodology and assessment of C-ITS service impacts, microscopic simulation of mixed connected traffic, and driver response modelling from driving simulator experiments.</p></div><p class="note2">Supervision : 1 postdoc (N. Reboul)</p><ul class="chips"><li>C-ITS</li><li>driving simulator</li><li>SUMO</li><li>impact assessment</li></ul><div class="links"><a href="https://c-its.developpement-durable.gouv.fr/projets/scale/" rel="noopener">Project website</a></div>  </div>
+</article>
+<article class="entry">
+<div class="logo ini" aria-hidden="true">MO</div>  <div>
+    <h3><a href="https://www.mobauto2.fr/origines-du-projet" rel="noopener">MOBAUTO²</a></h3>
+<p class="sub">Automated shuttle on the A10 motorway</p>    <p class="meta">
+<span>Co-lead, with Silvia Varotto, of work package 1.4 (safety)</span><span>Bpifrance</span><span class="live">2023 – 2026</span>    </p>
+<div class="body"><p>Ex-ante assessment of the safety impact of automated shuttles, using simulation and a 3D environment.</p></div><p class="note2">Supervision : 1 postdoc (S. Zatmi-Kanj), 3 research engineers (N. Reboul, S. Rampaldi, A. Yacheur)</p><ul class="chips"><li>automated vehicles</li><li>safety</li><li>simulation</li></ul><div class="links"><a href="https://www.mobauto2.fr/origines-du-projet" rel="noopener">Project website</a></div>  </div>
+</article>
+<article class="entry">
+<div class="logo ini" aria-hidden="true">FL</div>  <div>
+    <h3><a href="https://ferromobile.fr/" rel="noopener">FLEXMOVE</a></h3>
+<p class="sub">Ferromobile, automated and connected rail shuttles</p>    <p class="meta">
+<span>Contributor to work package 5.1 (connected level crossings)</span><span>ADEME</span><span class="live">2023 – 2026</span>    </p>
+<div class="body"><p>Level crossing management in a connected environment for automated rail shuttles.</p></div><p class="note2">Supervision : 1 co-supervised PhD student (R. Brahim), 1 research engineer (N. Reboul)</p><ul class="chips"><li>rail</li><li>level crossings</li><li>connected environment</li></ul><div class="links"><a href="https://ferromobile.fr/" rel="noopener">Project website</a></div>  </div>
+</article>
+<article class="entry">
+<div class="logo ini" aria-hidden="true">CO</div>  <div>
+    <h3>CORAIL</h3>
+    <p class="meta">
+<span>Contributor, co-supervisor of the associated PhD</span><span>ANR</span><span class="live">2026 – 2030</span>    </p>
+<div class="body"><p>Integration of reinforcement learning approaches into the C-ITS environment.</p></div><p class="note2">Supervision : 1 PhD student (from October 2027)</p><ul class="chips"><li>reinforcement learning</li><li>C-ITS</li></ul>  </div>
+</article>
+<article class="entry">
+<div class="logo ini" aria-hidden="true">IN</div>  <div>
+    <h3><a href="https://www.cerema.fr/fr/actualites/systemes-transports-intelligents-cooperatifs-c-its-cas-usage" rel="noopener">INDID</a></h3>
+<p class="sub">Deployment of C-ITS services on French roads</p>    <p class="meta">
+<span>Lead of the French &#34;Traffic Efficiency and Environmental Impact&#34; working group, French representative in the C-Roads WG3 (evaluation)</span><span>European Union, Connecting Europe Facility (CEF)</span><span class="">2019 – 2023</span>    </p>
+<div class="body"><p>Assessment of C-ITS service impacts on traffic efficiency and the environment.</p></div><p class="note2">Supervision : 1 postdoc (K. Bhattacharyya)</p><ul class="chips"><li>C-ITS</li><li>impact assessment</li></ul><div class="links"><a href="https://www.cerema.fr/fr/actualites/systemes-transports-intelligents-cooperatifs-c-its-cas-usage" rel="noopener">Project website</a></div>  </div>
+</article>
+<article class="entry">
+<div class="logo ini" aria-hidden="true">CR</div>  <div>
+    <h3>C-ROADS France</h3>
+<p class="sub">European platform for harmonised C-ITS deployment</p>    <p class="meta">
+<span>Lead of the French &#34;Traffic Efficiency and Environmental Impact&#34; working group, French representative in WG3 (evaluation)</span><span>European Union, Connecting Europe Facility (CEF)</span><span class="">2016 – 2021</span>    </p>
+<div class="body"><p>Impact assessment of C-ITS services deployed in France on traffic efficiency and the environment.</p></div><p class="note2">Supervision : 1 postdoc (K. Bhattacharyya)</p><ul class="chips"><li>C-ITS</li><li>impact assessment</li></ul>  </div>
+</article>
+<article class="entry">
+<div class="logo ini" aria-hidden="true">PR</div>  <div>
+    <h3><a href="https://prissma.univ-gustave-eiffel.fr/le-projet/financement" rel="noopener">PRISSMA</a></h3>
+<p class="sub">Validation platform for automated vehicle systems</p>    <p class="meta">
+<span>Contributor, literature review of existing models</span><span>Bpifrance</span><span class="">2021 – 2024</span>    </p>
+<ul class="chips"><li>automated vehicles</li><li>validation</li></ul><div class="links"><a href="https://prissma.univ-gustave-eiffel.fr/le-projet/financement" rel="noopener">Project website</a></div>  </div>
+</article>
+<article class="entry">
+<div class="logo ini" aria-hidden="true">AC</div>  <div>
+    <h3>Augmented CCAM</h3>
+    <p class="meta">
+<span>Participant</span><span>European Union, Horizon Europe</span><span class="">2022 – 2025</span>    </p>
+<ul class="chips"><li>CCAM</li></ul>  </div>
+</article>
+</div></div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:14px;padding:8px 12px 8px 0;border-bottom:2px solid var(--line)}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.nw{white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:13px}.stack td:empty{display:none}.plain tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.plain td{border:0;padding:2px 0}}
+</style>
+<section class="band soft" id="enseignements"><div class="wrap">
+  <h2>Teaching</h2>
+  <div class="entries"><article class="entry">
+<div class="logo ini" aria-hidden="true">MO</div>  <div>
+    <h3>MoCoM</h3>
+<p class="sub">Mobility Control and Management</p>    <p class="meta">
+<span>Course leader and lecturer</span><span>ENTPE</span><span>Master&#39;s level (M2)</span><span>In English</span><span>30 h (15 h taught)</span><span class="live">Since 2025</span>    </p>
+<div class="body"><p>Mobility control and management: introduction to control (PID, MPC), reinforcement learning, urban traffic control (Webster, green waves, max-pressure) with a web-based mini-simulator. An in-depth redesign of the former "Intelligent Transport Systems" course, focused on traffic control.</p></div>  </div>
+</article>
+<article class="entry">
+<div class="logo ini" aria-hidden="true">VE</div>  <div>
+    <h3>VEA</h3>
+<p class="sub">Autonomous vehicles through the lens of territories</p>    <p class="meta">
+<span>Course leader and lecturer</span><span>ENTPE, Universidad de Granada, ITESO Guadalajara</span><span>Master&#39;s level (M2)</span><span>In French, English, Spanish</span><span>21 h (12 to 21 h taught)</span><span class="live">Since 2021</span>    </p>
+<div class="body"><p>Trinational seminar since 2023: mixed teams from France, Spain and Mexico design autonomous vehicle services suited to local territories. Funded by the VEA International project (Auvergne-Rhône-Alpes Region, 2024–2027).</p></div><div class="links"><a href="https://vea-seminar-robospectif-serious-game.netlify.app/" rel="noopener">Robospectif serious game</a><a href="https://www.ugr.es" rel="noopener">Universidad de Granada</a><a href="https://www.iteso.mx" rel="noopener">ITESO</a></div>  </div>
+</article>
+<article class="entry">
+<div class="logo ini" aria-hidden="true">UN</div>  <div>
+    <h3>UE NSD</h3>
+<p class="sub">Digital and Data Sciences</p>    <p class="meta">
+<span>Head of teaching unit</span><span>ENTPE</span><span>First year (Bachelor&#39;s level, L3)</span><span>In French</span><span class="live">Since 2023</span>    </p>
+<div class="body"><p>Teaching unit gathering six courses: data science (24 h tutorials, 7.5 h lectures), geomatics, CodeClub Python / Git / object-oriented programming, introduction to SQL, to R and to AutoCAD (20 h tutorials each).</p></div>  </div>
+</article>
+</div>
+  <h3 class="sub-h" style="margin-top:48px">Previous teaching</h3>
+  <table class="stack">
+    <thead><tr><th>Course</th><th>Level</th><th>Role</th><th>Hours</th><th>Period</th></tr></thead>
+    <tbody><tr><td><b>ITS</b>, Intelligent Transport Systems</td><td>Master&#39;s level (M2)</td><td>Course leader (2020–2025), lecturer (2013–2019)</td><td>24 h (3 then 6 h taught per year)</td><td class="nw">2013 – 2025</td></tr><tr><td><b>EXPAT</b>, Traffic experimentation and analysis</td><td>Bachelor&#39;s level (L3)</td><td>Lecturer</td><td>4 h per year</td><td class="nw">2019 – 2023</td></tr><tr><td><b>MSI</b>, Statistical methods for engineers</td><td>Master&#39;s level (M1)</td><td>Lecturer, course leader in 2018–2019 (course redesign)</td><td>48 h (28 h tutorials, 20 h lectures per year)</td><td class="nw">2014 – 2020</td></tr><tr><td><b>CESI</b>, Design, operation and safety of transport infrastructure</td><td>Bachelor&#39;s level (L3)</td><td>Lecturer</td><td>2 h</td><td class="nw">2019</td></tr><tr><td><b>Probability</b></td><td>Bachelor&#39;s level (L3)</td><td>Lecturer</td><td>32 h per year</td><td class="nw">2016 – 2018</td></tr></tbody>
+  </table>
+</div></section>
+
+<style>
+.enc-sum{font-size:18px;margin:-12px 0 32px;color:var(--muted)}
+.theses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(28px,5vw,64px)}
+.theses li{border-top:1px solid var(--line);padding-top:16px}
+.theses .n{font-weight:600;font-size:18px}
+.theses .p{font-size:14px;color:var(--muted);margin-left:8px;white-space:nowrap}
+.theses .s{font-style:italic;margin:4px 0}
+.theses .m{font-size:14px;color:var(--muted)}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:600 17px var(--sans);list-style:none;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--a);color:var(--p);font-weight:700}
+details[open] summary::before{content:"−"}
+summary .c{color:var(--muted);font-weight:400}
+details table{margin:4px 0 16px}
+@media(max-width:860px){.theses{grid-template-columns:1fr}}
+</style>
+<section class="band" id="encadrement"><div class="wrap">
+  <h2>Supervision</h2>
+  <p class="enc-sum">7 co-supervised PhD theses, 7 postdocs, 6 engineers, 12 interns</p>
+  <h3 class="sub-h">Ongoing PhD theses</h3>
+  <ul class="theses">    <li><span class="n">Sebastian Weiermann</span><span class="p">October 2026 – October 2029</span>
+      <p class="s">Dynamic Network Partitioning and Collaborative Multi-Agent Reinforcement Learning for Large-Scale Traffic Signal Control</p>
+      <p class="m">Co-supervision 30 %, with Ludovic Leclercq (direction), Rim Slama Salmi. Funding : MEGA doctoral school</p></li>
+    <li><span class="n">Célestin Gaboriau</span><span class="p">October 2026 – October 2029</span>
+      <p class="s">Urban traffic control with multi-agent deep learning under limited sensing and partially controlled corridors</p>
+      <p class="m">Co-supervision 30 %, with Ludovic Leclercq (direction), Rim Slama Salmi. Funding : ITPE</p></li>
+    <li><span class="n">Adnane Yacheur</span><span class="p">July 2026 – July 2029</span>
+      <p class="s">Towards lane-level traffic state estimation and event detection from V2X-generated data only</p>
+      <p class="m">Co-supervision 50 %, with Nour-Eddin El Faouzi (direction). Funding : ANR JCJC C-SINBADS</p></li>
+    <li><span class="n">Wissem Yousfi</span><span class="p">April 2026 – April 2029</span>
+      <p class="s">Towards decentralised, scalable AI-based traffic control strategies suited to V2X connectivity</p>
+      <p class="m">Co-supervision 40 %, with Nour-Eddin El Faouzi (direction), Rim Slama Salmi, Maxime Guériau. Funding : ANR JCJC C-SINBADS</p></li>
+    <li><span class="n">Rim Brahim</span><span class="p">December 2023 – February 2027</span>
+      <p class="s">Level crossing management in a connected environment for automated and connected rail shuttles</p>
+      <p class="m">Co-supervision 25 %, with Nour-Eddin El Faouzi, Simon Collart-Dutilleul, Philippe Bon. Funding : ADEME, FLEXMOVE project</p></li>
+</ul>
+  <h3 class="sub-h">Completed PhD theses</h3>
+  <ul class="theses">    <li><span class="n">Éléonore Fauchet</span><span class="p">October 2021 – February 2025</span>
+      <p class="s">Toward the emergence of decentralized traffic control strategies self-supplied in a connected vehicles environment</p>
+      <p class="m">Co-supervision 50 %, with Nour-Eddin El Faouzi (co-direction). Funding : ITPE. Now : Now at Cerema, Bron</p></li>
+    <li><span class="n">Hugues Blache</span><span class="p">October 2021 – December 2024</span>
+      <p class="s">Methodology for Definition, Qualification and Selection of Functional Scenarios for Testing and Validating Connected and Automated Vehicle Systems</p>
+      <p class="m">Co-supervision 50 %, with Nour-Eddin El Faouzi. Funding : ITPE. Now : Postdoc at UNSW (Australia)</p></li>
+</ul>
+<h3 class="sub-h">Visiting PhD student</h3>
+  <ul class="theses"><li><span class="n">Jiajie Yu</span><span class="p">October 2021 – October 2023</span><p class="s">Multimodal signal control and perimeter control with reinforcement learning</p><p class="m">Two-year visit, co-supervised with Ludovic Leclercq, China Scholarship Council (CSC) grant</p></li></ul>  <div style="margin-top:40px">
+  <details><summary>Postdoctoral researchers <span class="c">(7)</span></summary>
+    <table class="plain"><tbody><tr><td><b>Nadège Reboul</b></td><td>Modelling and assessment of C-ITS services (SCALE), then traffic control in connected environments (C-SINBADS)</td><td class="nw">July 2026 – June 2028</td></tr><tr><td><b>Zhixiong Jin</b></td><td>V2X modelling, from driver behaviour to V2V exchanges (C-SINBADS)</td><td class="nw">July 2026 – December 2026</td></tr><tr><td><b>Chloé Morhain</b></td><td>Spatial, demographic and economic profiles of the 9 study territories (VEA International)</td><td class="nw">January 2026 – June 2026</td></tr><tr><td><b>Sunbola Zatmi-Kanj</b></td><td>Ex-ante safety impact assessment of automated shuttles (MOBAUTO²)</td><td class="nw">April 2025 – September 2025</td></tr><tr><td><b>Matthieu Guillot</b></td><td>Traffic databases for spatial speed inference (TT4COOPITS)</td><td class="nw">February 2023 – August 2023</td></tr><tr><td><b>Loïc Bonnetain</b></td><td>Large-scale GPS trace processing, map-matching and graph matching (TT4COOPITS)</td><td class="nw">January 2022 – May 2024</td></tr><tr><td><b>Kinjal Bhattacharyya</b></td><td>Impact of C-ITS services on traffic efficiency and the environment (C-ROADS, INDID)</td><td class="nw">October 2020 – December 2022</td></tr></tbody></table>
+  </details>
+  <details><summary>Research engineers <span class="c">(6)</span></summary>
+    <table class="plain"><tbody><tr><td><b>Clément Pierre</b><br><span class="muted small">Research engineer</span></td><td>Road section databases and inference of typical speed profiles (TT4COOPITS, SCALE)</td><td class="nw">December 2023 – December 2026</td></tr><tr><td><b>Adnane Yacheur</b><br><span class="muted small">Research engineer</span></td><td>3D environment and modelling framework for automated shuttle safety assessment (MOBAUTO²)</td><td class="nw">July 2025 – July 2026</td></tr><tr><td><b>Nadège Reboul</b><br><span class="muted small">Research engineer</span></td><td>Level crossing classification (FLEXMOVE) and automated shuttle safety simulations (MOBAUTO²)</td><td class="nw">February 2025 – February 2026</td></tr><tr><td><b>Shyam Rampaldi</b><br><span class="muted small">Research engineer</span></td><td>Simulation framework for automated shuttle safety assessment (MOBAUTO²)</td><td class="nw">June 2024 – July 2025</td></tr><tr><td><b>Colette Minsta-Eya</b><br><span class="muted small">Research engineer</span></td><td>Comparison of FCD and inductive loop data (TT4COOPITS)</td><td class="nw">October 2023 – March 2024</td></tr><tr><td><b>Romain Derollepot</b><br><span class="muted small">Research engineer</span></td><td>Software development, gpsmatcher package and FCD processing pipelines (TT4COOPITS, SCALE)</td><td class="nw">October 2022 – December 2025</td></tr></tbody></table>
+  </details>
+  <details><summary>Master&#39;s interns <span class="c">(12)</span></summary>
+    <table class="plain"><tbody><tr><td><b>Alessandro Rampoldi</b></td><td>HERMES, a Python platform for lightweight V2V communication modelling in SUMO (C-SINBADS)</td><td class="nw">2026</td></tr><tr><td><b>Célestin Gaboriau</b></td><td>Impact of partial observability on RL traffic signal agents and data augmentation</td><td class="nw">2026</td></tr><tr><td><b>Antoine Karila-Kohen</b></td><td>Transferability metrics for reinforcement learning in traffic signal control</td><td class="nw">2026</td></tr><tr><td><b>Wissem Yousfi</b></td><td>Extended Spatio-Temporal Perception for Multi-Agent Reinforcement Learning applied to Adaptive Traffic Signal Control</td><td class="nw">2025</td></tr><tr><td><b>Armin Hassanzadeh Hassanabad</b></td><td>Transferability in Deep Reinforcement Learning for Traffic Signal Control: A Study of Challenges, Methods and Evaluation</td><td class="nw">2025</td></tr><tr><td><b>Simon Rapp</b></td><td>Speed profile typologies from FCD datasets</td><td class="nw">2021</td></tr><tr><td><b>Tiffany Darini</b></td><td>Clustering of vehicle interaction types (NuScenes data)</td><td class="nw">2021</td></tr><tr><td><b>Jonathan Perun</b></td><td>Dynamic queue-tail estimation from Lagrangian data and GLOSA with Lagrangian actuators</td><td class="nw">2021</td></tr><tr><td><b>Éléonore Fauchet</b></td><td>SPECIALIST speed control in an I2V context</td><td class="nw">2021</td></tr><tr><td><b>Camille Parisel</b></td><td>Benchmark of neural networks and random forests for traffic forecasting (Nantes FCD)</td><td class="nw">2016</td></tr><tr><td><b>Fabien Baradel</b></td><td>Traffic forecasting with support vector regression (Nantes FCD)</td><td class="nw">2015</td></tr><tr><td><b>Frédéric Aliaga</b></td><td>Multi-input multi-output k-NN for traffic forecasting (Nantes FCD)</td><td class="nw">2015</td></tr></tbody></table>
+  </details>
+<details><summary>Onboarding and mentoring <span class="c">(2)</span></summary>
+    <table class="plain"><tbody><tr><td><b>Rim Slama Salmi</b></td><td>Associate professor, joined in October 2024; co-lead of the reinforcement learning research line</td></tr><tr><td><b>Romain Derollepot</b></td><td>Research engineer, joined in 2022</td></tr></tbody></table></details>  </div>
+</div></section>
+
+<style>
+.pubhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.pubhead h2{margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:28px}
+.tools button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff;box-shadow:inset 0 -3px 0 var(--a)}
+.tools input{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 220px;max-width:360px;margin-left:auto}
+.note{background:var(--soft);border-left:4px solid var(--a);padding:12px 16px;font-size:15px;margin-bottom:24px}
+.year{display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;border-top:1px solid var(--line);padding:22px 0}
+.year>h3{font-size:30px;color:var(--head)}
+.pubs{list-style:none;margin:0;padding:0}
+.pub{margin-bottom:20px;max-width:80ch}.pub:last-child{margin-bottom:0}
+.pub .t{font-weight:600;font-size:17px}
+.pub .t a{color:inherit;text-decoration:none}.pub .t a:hover{text-decoration:underline;color:var(--link)}
+.pub .au{font-size:15px}.pub .au b{font-weight:600}
+.pub .ve{font-size:15px;font-style:italic;color:var(--muted)}
+.pub .ft{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:4px;align-items:center}
+.tag{color:var(--muted)}.cit{color:var(--link);font-weight:600}
+.empty{color:var(--muted);padding:24px 0}
+@media(max-width:600px){.year{grid-template-columns:1fr;gap:8px}.year>h3{font-size:24px}.tools input{margin-left:0;max-width:none}}
+</style>
+<section class="band soft" id="publications"><div class="wrap">
+  <div class="pubhead">
+    <h2>Publications</h2>
+    <p class="muted small" style="margin:0">53 references, updated from HAL on 2026-12-05</p>
+  </div>
+  <div class="tools" role="group" aria-label="Filter publications">
+    <button type="button" data-g="" aria-pressed="true">All</button>
+<button type="button" data-g="revues" aria-pressed="false">Journals (16)</button><button type="button" data-g="conferences" aria-pressed="false">Conferences (36)</button><button type="button" data-g="autres" aria-pressed="false">Reports, theses, preprints (1)</button>    <input type="search" id="q" placeholder="Search a title, an author, a journal" aria-label="Search publications">
+  </div>
+  <div id="publist">
+    <div class="year"><h3>2026</h3><ol class="pubs">
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.1080/23249935.2024.2347604" rel="noopener">A Lagrangian approach for variable speed limit implementation in C-ITS framework</a></div>
+<div class="au">Eléonore Fauchet, Kinjal Bhattacharyya, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">Transportmetrica A: Transport Science, vol. 22, n° 1</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-04638285v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638285/document" rel="noopener">PDF</a><a href="https://doi.org/10.1080/23249935.2024.2347604" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.26599/JICV.2026.9210107" rel="noopener">Assessing Microscopic Traffic Simulation Confidence Level Through Expert-Weighted AHP and Belief Theory: An Application to CAV Testing</a></div>
+<div class="au">Hugues Blache, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">Journal of Intelligent and Connected Vehicles</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-05864270v1" rel="noopener">HAL</a><a href="https://hal.science/hal-05864270/document" rel="noopener">PDF</a><a href="https://doi.org/10.26599/JICV.2026.9210107" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.1186/s12544-026-00847-9" rel="noopener">Level crossing traffic management for an innovative on-demand public transport rail system</a></div>
+<div class="au">Rim Brahim, <b>Pierre-Antoine Laharotte</b>, Fayçal Touzout, Philippe Bon, Simon Collart-Dutilleul, Nour-Eddin El Faouzi</div><div class="ve">European Transport Research Review, vol. 18, n° 1, p. 89</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-05864273v1" rel="noopener">HAL</a><a href="https://hal.science/hal-05864273/document" rel="noopener">PDF</a><a href="https://doi.org/10.1186/s12544-026-00847-9" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.1007/s42421-026-00165-5" rel="noopener">Prioritizing Railway Level Crossing Safety Equipment Using Stabilized and Explainable Machine Learning: A Large-Scale Study of the French Railway Network</a></div>
+<div class="au">Nadège Reboul, <b>Pierre-Antoine Laharotte</b>, Rim Brahim, Philippe Bon, Simon Collart-Dutilleul, Nour-Eddin El Faouzi</div><div class="ve">Data Science for Transportation, vol. 8, n° 2, p. 23</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-05716295v1" rel="noopener">HAL</a><a href="https://hal.science/hal-05716295/document" rel="noopener">PDF</a><a href="https://doi.org/10.1007/s42421-026-00165-5" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.26599/JICV.2026.9210104" rel="noopener">Reinforcement Learning Agent Embedded in Roadside Units to Implement an Adaptive Variable Speed Limit System in a Cooperative Intelligent Transportation Systems Environment</a></div>
+<div class="au">Eléonore Fauchet, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">Journal of Intelligent and Connected Vehicles</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-05864271v1" rel="noopener">HAL</a><a href="https://hal.science/hal-05864271/document" rel="noopener">PDF</a><a href="https://doi.org/10.26599/JICV.2026.9210104" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-05864281v1" rel="noopener">Assessing the Sensitivity of Scenario Selection to Different Data Sources in the Validation Phases of Connected and Automated Vehicles 30 -09 -2026 hEART 2026</a></div>
+<div class="au">Hugues Blache, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">hEART - 14th Symposium of European Association for Research in Transportation, Paris, fr</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-05864281v1" rel="noopener">HAL</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-05866347v1" rel="noopener">Collaborative Multi-Agent Traffic Signal Control via Dynamic Graph Attention and Exponential Reward Shaping</a></div>
+<div class="au">Wissem Yousfi, Rim Slama, <b>Pierre-Antoine Laharotte</b></div><div class="ve">World Conference on Transport Research 2026, Toulouse, fr</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-05866347v1" rel="noopener">HAL</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-05864269v1" rel="noopener">Toward A Priori Trip Safety Analysis for an Automated Shuttle: A Traffic Simulation Study Along the French A10 Motorway</a></div>
+<div class="au">Sunbola Zatmeh-Kanj, Nadège Reboul, Shyam Rampalli, Silvia Francesca Varotto, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">World Conference on Transport Research, Toulouse, fr</div>        <div class="ft"><span class="tag">Posters</span>
+<a href="https://hal.science/hal-05864269v1" rel="noopener">HAL</a><a href="https://hal.science/hal-05864269/document" rel="noopener">PDF</a>        </div>
+      </li>
+    </ol></div>
+    <div class="year"><h3>2025</h3><ol class="pubs">
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.26599/JICV.2025.9210058" rel="noopener">Automatic Labeling and Qualification of Functional Scenarios on the Basis of Sparse Field Observations</a></div>
+<div class="au">Hugues Blache, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">Journal of Intelligent and Connected Vehicles, vol. 8, n° 3, p. 9210058-1-9210058-16</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-05497254v1" rel="noopener">HAL</a><a href="https://doi.org/10.26599/JICV.2025.9210058" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.1007/s42421-025-00127-3" rel="noopener">Detection of Dangerously Slow Vehicles on Highway Corridor in a Partially Connected Environment</a></div>
+<div class="au">Kinjal Bhattacharyya, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">Data Science for Transportation, vol. 7, n° 2, p. 13</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-05226210v1" rel="noopener">HAL</a><a href="https://hal.science/hal-05226210/document" rel="noopener">PDF</a><a href="https://doi.org/10.1007/s42421-025-00127-3" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.1016/j.trc.2024.104944" rel="noopener">Perimeter control with heterogeneous metering rates for cordon signals: A physics-regularized multi-agent reinforcement learning approach</a></div>
+<div class="au">Jiajie Yu, <b>Pierre-Antoine Laharotte</b>, Yu Han, Wei Ma, Ludovic Leclercq</div><div class="ve">Transportation Research Part C: Emerging Technologies, vol. 171, p. 104944</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-04828577v1" rel="noopener">HAL</a><a href="https://doi.org/10.1016/j.trc.2024.104944" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.1080/15472450.2025.2526401" rel="noopener">Unifying expert knowledge and field data toward an enhanced scenario description for CAV certification: a comprehensive scenario-based approach</a></div>
+<div class="au">Hugues Blache, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi, Nicolas Saunier</div><div class="ve">Journal of Intelligent Transportation Systems: Technology, Planning, and Operations, p. 1-27</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-05314120v1" rel="noopener">HAL</a><a href="https://hal.science/hal-05314120/document" rel="noopener">PDF</a><a href="https://doi.org/10.1080/15472450.2025.2526401" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://doi.org/10.1109/VTC2025-Spring65109.2025.11174674" rel="noopener">Simulation-Based Impact Assessment of C-ITS Services: Application to Road Works Warning Use Case</a></div>
+<div class="au">Ines Bouaziz, Gerard Chalhoub, Kinjal Bhattacharyya, <b>Pierre-Antoine Laharotte</b></div><div class="ve">2025 IEEE 101st Vehicular Technology Conference (VTC2025-Spring), Oslo, no</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-05305510v1" rel="noopener">HAL</a><a href="https://hal.science/hal-05305510/document" rel="noopener">PDF</a><a href="https://doi.org/10.1109/VTC2025-Spring65109.2025.11174674" rel="noopener">DOI</a>        </div>
+      </li>
+    </ol></div>
+    <div class="year"><h3>2024</h3><ol class="pubs">
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.3390/su16177495" rel="noopener">Enhancing Traffic Efficiency and Sustainability through Strategic Placement of Roadside Units and Variable Speed Limits in a Connected Vehicle Environment</a></div>
+<div class="au">Kinjal Bhattacharyya, <b>Pierre-Antoine Laharotte</b>, Eleonore Fauchet, Hugues Blache, Nour-Eddin El Faouzi</div><div class="ve">Sustainability, vol. 16, n° 17, p. 7495</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-04828711v1" rel="noopener">HAL</a><a href="https://doi.org/10.3390/su16177495" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.1007/s42421-024-00110-4" rel="noopener">Toward a Criticality-Guided Sampling Strategy to Reduce Tests for Automated Driving Validation</a></div>
+<div class="au">Hugues Blache, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">Data Science for Transportation, vol. 6, n° 3, p. 26</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-04828646v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04828646/document" rel="noopener">PDF</a><a href="https://doi.org/10.1007/s42421-024-00110-4" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-04828812v1" rel="noopener">A safety kernel for flexible level crossing management</a></div>
+<div class="au">Rim Brahim, Simon Collart Dutilleul, Philippe Bon, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">The Nineteenth International Conference on Risks and Security of Internet and Systems (CRiSIS-2024), Aix-en-Provence, fr</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-04828812v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04828812/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-04638486v1" rel="noopener">A criticality-Guided Sampling Strategy for test scenarios reduction for driving automation validation</a></div>
+<div class="au">Hugues Blache, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">TRB Annual Meeting 2024, Washington, us</div>        <div class="ft"><span class="tag">Posters</span>
+<a href="https://hal.science/hal-04638486v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638486/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-04638500v1" rel="noopener">Distributed Perimeter Control for Urban Road Network Considering Heterogeneous Cordon Traffic Conditions</a></div>
+<div class="au">Jiajie Yu, <b>Pierre-Antoine Laharotte</b>, Yu Han, Ludovic Leclercq</div><div class="ve">TRB Annual Meeting 2024, Washington, us</div>        <div class="ft"><span class="tag">Posters</span>
+<a href="https://hal.science/hal-04638500v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638500/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-04638507v1" rel="noopener">Optimal Strategy for Spatial Inference of Speed Profiles on Large Scale Road Network: OSSI-SPLN</a></div>
+<div class="au"><b>Pierre-Antoine Laharotte</b>, Loic Bonnetain, Matthieu Guillot, Angelo Furno, Nour-Eddin El Faouzi</div><div class="ve">TRB Annual Meeting 2024, Wahington DC, us</div>        <div class="ft"><span class="tag">Posters</span>
+<a href="https://hal.science/hal-04638507v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638507/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-04638484v1" rel="noopener">Road Side Units location optimization for traffic control application: an Integer Linear Program approach</a></div>
+<div class="au">Eleonore Fauchet, Matthieu Guillot, <b>Pierre-Antoine Laharotte</b>, Maxime Guériau, Nour-Eddin El Faouzi</div><div class="ve">TRB Annual Meeting 2024, Washinghton DC, us</div>        <div class="ft"><span class="tag">Posters</span>
+<a href="https://hal.science/hal-04638484v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638484/document" rel="noopener">PDF</a>        </div>
+      </li>
+    </ol></div>
+    <div class="year"><h3>2023</h3><ol class="pubs">
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.1016/j.trc.2023.104281" rel="noopener">Decentralized signal control for multi-modal traffic network: A deep reinforcement learning approach</a></div>
+<div class="au">Jiajie Yu, <b>Pierre-Antoine Laharotte</b>, Yu Han, Ludovic Leclercq</div><div class="ve">Transportation Research Part C: Emerging Technologies, vol. 154, p. 104281</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-04638437v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638437/document" rel="noopener">PDF</a><a href="https://doi.org/10.1016/j.trc.2023.104281" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.1080/15472450.2023.2236549" rel="noopener">Traffic-sensitive speed advisory system based on Lagrangian traffic indicators</a></div>
+<div class="au"><b>Pierre-Antoine Laharotte</b>, Kinjal Bhattacharyya, Jonathan Perun, Nour-Eddin El Faouzi</div><div class="ve">Journal of Intelligent Transportation Systems: Technology, Planning, and Operations, p. 1-23</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-04638242v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638242/document" rel="noopener">PDF</a><a href="https://doi.org/10.1080/15472450.2023.2236549" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://doi.org/10.1109/MT-ITS56129.2023.10241646" rel="noopener">Does the Spatial Distribution of Connected Vehicles Affect Traffic Control Efficiency?</a></div>
+<div class="au">Eléonore Fauchet, <b>Pierre-Antoine Laharotte</b>, Kinjal Bhattacharyya, Nour-Eddin El Faouzi</div><div class="ve">2023 8th International Conference on Models and Technologies for Intelligent Transportation Systems (MT-ITS), Nice, fr</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-04638445v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638445/document" rel="noopener">PDF</a><a href="https://doi.org/10.1109/MT-ITS56129.2023.10241646" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://univ-eiffel.hal.science/hal-04486171v1" rel="noopener">FERROMOBILE and Security for Low Moment of Traffic Level Crossing</a></div>
+<div class="au">Rim Brahim, Simon Collart-Dutilleul, Philippe Bon, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">18th International Conference on Risks and Security of Internet and Systems, Rabat, ma</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://univ-eiffel.hal.science/hal-04486171v1" rel="noopener">HAL</a><a href="https://univ-eiffel.hal.science/hal-04486171/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://doi.org/10.1109/MT-ITS56129.2023.10241560" rel="noopener">How to Rationalise the Sampling of Test-Scenarios in Automated Driving Based on Criticality Metrics?</a></div>
+<div class="au">Hugues Blache, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">2023 8th International Conference on Models and Technologies for Intelligent Transportation Systems (MT-ITS), Nice, fr</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-04638453v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638453/document" rel="noopener">PDF</a><a href="https://doi.org/10.1109/MT-ITS56129.2023.10241560" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-04638416v1" rel="noopener">Impact of Ad-Hoc Telecommunication Network Coverage on Traffic for a Variable Speed Limit System</a></div>
+<div class="au">Kinjal Bhattacharyya, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi, Hugues Blache</div><div class="ve">WCTR Montreal 2023, Montreal, ca</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-04638416v1" rel="noopener">HAL</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-04638465v1" rel="noopener">Road-Side Units location optimization: a Mixed Integer Linear Program approach</a></div>
+<div class="au">Eleonore Fauchet, Matthieu Guillot, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi, Maxime Guériau</div><div class="ve">International Symposium on Transportation Data &amp; Modelling (ISTDM2023), Ispra, Joint Research Center, it</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-04638465v1" rel="noopener">HAL</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-04638478v1" rel="noopener">Sampling Safety-Critical Traffic Scenarios for Connected and Automated Vehicles</a></div>
+<div class="au">Hugues Blache, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">International Symposium on Transportation Data &amp; Modelling (ISTDM2023), Ispra, it</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-04638478v1" rel="noopener">HAL</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://doi.org/10.1007/978-3-031-40953-0_22" rel="noopener">Towards an Effective Generation of Functional Scenarios for AVs to Guide Sampling</a></div>
+<div class="au">Hugues Blache, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">SAFECOMP 2023 Workshop - Computer Safetty, Reliability and Security / workshop: International Workshop on Safety/Reliability/Trustworthiness of Intelligent Transportation Systems, Toulouse, fr</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-04638461v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638461/document" rel="noopener">PDF</a><a href="https://doi.org/10.1007/978-3-031-40953-0_22" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-04638393v1" rel="noopener">A Novel Framework for Detecting Dangerously Slow Vehicle on Highway Corridor in a Partially Connected Environment</a></div>
+<div class="au">Kinjal Bhattacharyya, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">TRB Annual Meeting 2023, Washington, us</div>        <div class="ft"><span class="tag">Posters</span>
+<a href="https://hal.science/hal-04638393v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638393/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-04700638v1" rel="noopener">Decentralized Traffic Signal Control with Deep Reinforcement Learning in a Multi-Modal Network: Seeking for a Trade-off between Bus Service and Traffic</a></div>
+<div class="au">Jiajie Yu, Ludovic Leclercq, <b>Pierre-Antoine Laharotte</b></div><div class="ve">TRB 2023, Washington (DC), us</div>        <div class="ft"><span class="tag">Posters</span>
+<a href="https://hal.science/hal-04700638v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04700638/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://univ-eiffel.hal.science/hal-04486216v1" rel="noopener">Enhancing Safety and Security at Level Crossings of &#34;FERROMOBILES</a></div>
+<div class="au">Rim Brahim, Simon Collart-Dutilleul, Philippe Bon, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">RSSRail 2023 : 5th International Conference on Reliability, Safety and Security of Railway Systems, Berlin, de</div>        <div class="ft"><span class="tag">Posters</span>
+<a href="https://univ-eiffel.hal.science/hal-04486216v1" rel="noopener">HAL</a><a href="https://univ-eiffel.hal.science/hal-04486216/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-04638315v1" rel="noopener">Generation of Criticality Index For Functional Scenarios Related to the Driving Automation Testing</a></div>
+<div class="au">Hugues Blache, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">TRB Annual Meeting 2023, Washington, us</div>        <div class="ft"><span class="tag">Posters</span>
+<a href="https://hal.science/hal-04638315v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638315/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-04638377v1" rel="noopener">Sensitivity Analysis of Lagrangian-Based Variable Speed Limit Strategies apropos of Market Penetration and Spatial Distribution of Connected Vehicules</a></div>
+<div class="au">Eleonore Fauchet, <b>Pierre-Antoine Laharotte</b>, Kinjal Bhattacharyya, Nour-Eddin El Faouzi</div><div class="ve">TRB Annual Meeting 2023, Washington, us</div>        <div class="ft"><span class="tag">Posters</span>
+<a href="https://hal.science/hal-04638377v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638377/document" rel="noopener">PDF</a>        </div>
+      </li>
+    </ol></div>
+    <div class="year"><h3>2022</h3><ol class="pubs">
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.1109/TITS.2022.3187532" rel="noopener">Assessing Connected Vehicle’s Response to Green Light Optimal Speed Advisory From Field Operational Test and Scaling Up</a></div>
+<div class="au">Kinjal Bhattacharyya, <b>Pierre-Antoine Laharotte</b>, Arthur Burianne, Nour-Eddin El Faouzi</div><div class="ve">IEEE Transactions on Intelligent Transportation Systems, vol. 24, n° 6, p. 1-12</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-03774018v1" rel="noopener">HAL</a><a href="https://hal.science/hal-03774018/document" rel="noopener">PDF</a><a href="https://doi.org/10.1109/TITS.2022.3187532" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.1109/ACCESS.2022.3162848" rel="noopener">Intelligent Shared Mobility Systems: A Survey on Whole System Design Requirements, Challenges and Future Direction</a></div>
+<div class="au">Fatemeh Golpayegani, Maxime Gueriau, <b>Pierre-Antoine Laharotte</b>, Saeedeh Ghanadbashi, Jiaying Guo, Jack Geraghty, Shen Wang</div><div class="ve">IEEE Access, n° 10, p. p. 35302-35320</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-03808868v1" rel="noopener">HAL</a><a href="https://hal.science/hal-03808868/document" rel="noopener">PDF</a><a href="https://doi.org/10.1109/ACCESS.2022.3162848" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-03765371v1" rel="noopener">Evaluation des cas d&#39;usages des véhicules automatisés et connectés : Vers une approche basée sur les scénarios visant à réduire la quantité de tests en simulation ou environnement réel</a></div>
+<div class="au">Hugues Blache, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">20èmes Rencontres des Jeunes Chercheurs en Intelligence Artificielle, Saint-Etienne, fr</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-03765371v1" rel="noopener">HAL</a><a href="https://hal.science/hal-03765371/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-03765436v1" rel="noopener">Système de régulation dynamique de vitesse basé sur un contrôleur PID dans un environnement de trafic connecté</a></div>
+<div class="au">Eleonore Fauchet, <b>Pierre-Antoine Laharotte</b>, Kinjal Bhattacharyya, Nour-Eddin El Faouzi</div><div class="ve">20èmes Rencontres des Jeunes Chercheurs en Intelligence Artificielle, Saint-Etienne, fr</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-03765436v1" rel="noopener">HAL</a><a href="https://hal.science/hal-03765436/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-04638020v1" rel="noopener">A Variable Speed Limit Strategy based on Lagrangian Traffic Indicators Resulting from Connected Vehicles : Application of the SPECIALIST Algorithm</a></div>
+<div class="au">Eleonore Fauchet, Kinjal Bhattacharyya, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">TRB Annual Meeting 2022, Washington, us</div>        <div class="ft"><span class="tag">Posters</span>
+<a href="https://hal.science/hal-04638020v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638020/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-04638061v1" rel="noopener">Field Operation Test Analysis of Connected Drivers&#39; Response to GLOSA Messages and Impact on Traffic Efficiency</a></div>
+<div class="au">Kinjal Bhattacharyya, <b>Pierre-Antoine Laharotte</b>, Arthur Burianne, Nour-Eddin El Faouzi</div><div class="ve">TRB Annual Meeting 2022, Washington, us</div>        <div class="ft"><span class="tag">Posters</span>
+<a href="https://hal.science/hal-04638061v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638061/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-04638077v1" rel="noopener">Stand-Alone and Traffic Sensitive Speed Advisory System based on Lagrangian Traffic Indicators for Eco-Driving or GLOSA Strategies near Traffic Lights</a></div>
+<div class="au"><b>Pierre-Antoine Laharotte</b>, Kinjal Bhattacharyya, Jonathan Perun, Nour-Eddin El Faouzi</div><div class="ve">TRB Annual Meeting 2022, Washinghton, us</div>        <div class="ft"><span class="tag">Posters</span>
+<a href="https://hal.science/hal-04638077v1" rel="noopener">HAL</a><a href="https://hal.science/hal-04638077/document" rel="noopener">PDF</a>        </div>
+      </li>
+    </ol></div>
+    <div class="year"><h3>2021</h3><ol class="pubs">
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-03266391v1" rel="noopener">System Level Impacts of V2I-based Speed Control Strategies: the SCOOP@F project deployment scenarios</a></div>
+<div class="au">Andres Ladino, <b>Pierre-Antoine Laharotte</b>, Nour-Eddin El Faouzi</div><div class="ve">International Symposium on Transportation and Data Modeling, Ann Arbor, us</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-03266391v1" rel="noopener">HAL</a><a href="https://hal.science/hal-03266391/document" rel="noopener">PDF</a>        </div>
+      </li>
+    </ol></div>
+    <div class="year"><h3>2020</h3><ol class="pubs">
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://doi.org/10.1109/ICDMW51313.2020.00119" rel="noopener">Detecting Dynamic Critical Links within Large Scale Network for Traffic State Prediction</a></div>
+<div class="au"><b>Pierre-Antoine Laharotte</b>, Romain Billot, Nour-Eddin El Faouzi</div><div class="ve">ICDMW 2020: International Conference on Data Mining Workshops, Sorrento, it</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-03922731v1" rel="noopener">HAL</a><a href="https://hal.science/hal-03922731/document" rel="noopener">PDF</a><a href="https://doi.org/10.1109/ICDMW51313.2020.00119" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-02503684v1" rel="noopener">Estimation of carpooling potential by trip modelling</a></div>
+<div class="au">Wilfried Raballand, <b>Pierre-Antoine Laharotte</b></div><div class="ve">8th Transport Research Arena TRA 2020, Helsinki, fi</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-02503684v1" rel="noopener">HAL</a><a href="https://hal.science/hal-02503684/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-02453112v1" rel="noopener">Évaluation a priori de services de covoiturage par la modélisation des déplacements</a></div>
+<div class="au">Wilfried Raballand, <b>Pierre-Antoine Laharotte</b></div><div class="ve">47e Congrès ATEC ITS France - Les Rencontres de la Mobilité Intelligente, Montrouge, fr</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-02453112v1" rel="noopener">HAL</a><a href="https://hal.science/hal-02453112/document" rel="noopener">PDF</a>        </div>
+      </li>
+    </ol></div>
+    <div class="year"><h3>2019</h3><ol class="pubs">
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-02317382v1" rel="noopener">Combining usual roadside survey and cellular phone data to produce accurate transit and exchange OD matrices - Application to the cross-border Geneva 4-step model</a></div>
+<div class="au"><b>Pierre-Antoine Laharotte</b>, Wilfried Raballand</div><div class="ve">47th European Transport Conference, Dublin, ie</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-02317382v1" rel="noopener">HAL</a><a href="https://hal.science/hal-02317382/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-02284065v1" rel="noopener">Estimation du potentiel de covoiturage par la modélisation des déplacements</a></div>
+<div class="au">Wilfried Raballand, <b>Pierre-Antoine Laharotte</b></div><div class="ve">46e Congrès ATEC ITS France - Les Rencontres de la Mobilité Intelligente, Montrouge, fr</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-02284065v1" rel="noopener">HAL</a><a href="https://hal.science/hal-02284065/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-02284088v1" rel="noopener">Réalisation d&#39;une enquête cordon hybride sur l&#39;agglomération franco- valdo-genevoise : recueils et fusion de données de téléphonie mobile et routières</a></div>
+<div class="au"><b>Pierre-Antoine Laharotte</b>, Wilfried Raballand</div><div class="ve">46e Congrès ATEC ITS France - Les Rencontres de la Mobilité Intelligente, Montrouge, fr</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-02284088v1" rel="noopener">HAL</a><a href="https://hal.science/hal-02284088/document" rel="noopener">PDF</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-02317375v1" rel="noopener">Simplified modelling of travel in low density areas</a></div>
+<div class="au">Wilfried Raballand, <b>Pierre-Antoine Laharotte</b></div><div class="ve">47th European Transport Conference, Dublin, ie</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-02317375v1" rel="noopener">HAL</a><a href="https://hal.science/hal-02317375/document" rel="noopener">PDF</a>        </div>
+      </li>
+    </ol></div>
+    <div class="year"><h3>2017</h3><ol class="pubs">
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-01802649v1" rel="noopener">Detection of non-recurrent road traffic events based on clustering indicators</a></div>
+<div class="au"><b>Pierre-Antoine Laharotte</b>, Romain Billot, Nour Eddin El Faouzi</div><div class="ve">ESANN&#39;17 : European Symposium on Artificial Neural Networks, Computational Intelligence and Machine Learning, Bruges, be</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-01802649v1" rel="noopener">HAL</a><a href="https://hal.science/hal-01802649/document" rel="noopener">PDF</a>        </div>
+      </li>
+    </ol></div>
+    <div class="year"><h3>2016</h3><ol class="pubs">
+      <li class="pub" data-g="autres">
+        <div class="t"><a href="https://doi.org/10.70675/67b4ab66z49f1z4554zb72ez4c3a7713ddf4" rel="noopener">Contributions à la prévision court-terme, multi-échelle et multi-variée, par apprentissage statistique du trafic routier</a></div>
+<div class="au"><b>Pierre-Antoine Laharotte</b></div>        <div class="ft"><span class="tag">Theses</span>
+<a href="https://theses.hal.science/tel-02132444v1" rel="noopener">HAL</a><a href="https://theses.hal.science/tel-02132444/document" rel="noopener">PDF</a><a href="https://doi.org/10.70675/67b4ab66z49f1z4554zb72ez4c3a7713ddf4" rel="noopener">DOI</a>        </div>
+      </li>
+    </ol></div>
+    <div class="year"><h3>2015</h3><ol class="pubs">
+      <li class="pub" data-g="revues">
+        <div class="t"><a href="https://doi.org/10.1109/TITS.2014.2367165" rel="noopener">Spatiotemporal Analysis of Bluetooth Data: Application to a Large Urban Network</a></div>
+<div class="au"><b>Pierre-Antoine Laharotte</b>, Romain Billot, Etienne Come, Latifa Oukhellou, Alfredo Nantes, Nour Eddin El Faouzi</div><div class="ve">IEEE Transactions on Intelligent Transportation Systems, vol. 16, n° 3, p. pp 1439-1448</div>        <div class="ft"><span class="tag">Journal articles</span>
+<a href="https://hal.science/hal-01213936v1" rel="noopener">HAL</a><a href="https://doi.org/10.1109/TITS.2014.2367165" rel="noopener">DOI</a>        </div>
+      </li>
+      <li class="pub" data-g="conferences">
+        <div class="t"><a href="https://hal.science/hal-01357521v1" rel="noopener">Network-Wide Trac State Prediction Using Bluetooth Data</a></div>
+<div class="au"><b>Pierre-Antoine Laharotte</b>, Romain Billot, Nour Eddin El Faouzi, Hesham Rakha</div><div class="ve">TRB 2015 - Transportation Research Board 94th Annual Meeting, WASHINGTON, us</div>        <div class="ft"><span class="tag">Conference papers</span>
+<a href="https://hal.science/hal-01357521v1" rel="noopener">HAL</a>        </div>
+      </li>
+    </ol></div>
+  </div>
+  <p class="empty" id="none" hidden>No publication matches. Change the search or choose “All”.</p>
+</div></section>
+
+<style>
+.ray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(28px,4vw,56px)}
+.ray h3{font-size:19px;margin-bottom:14px;color:var(--head)}
+.ray ul{list-style:none;margin:0;padding:0}
+.ray li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.ray li .k{font-weight:600;color:var(--link);white-space:nowrap}
+.ray li .y{color:var(--muted);white-space:nowrap;font-size:14px}
+.ray li>span:last-child{flex:none;text-align:right}
+.ray .full{grid-column:1/-1}
+.xp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px}
+.xp div{border-top:1px solid var(--line);padding-top:12px;font-size:15px}
+.xp b{font-size:16px}
+@media(max-width:900px){.ray{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.ray,.xp{grid-template-columns:1fr}}
+</style>
+<section class="band" id="rayonnement"><div class="wrap">
+  <h2>Service</h2>
+  <div class="ray">
+<div><h3>Journal reviewing <span class="muted small">(yearly average since 2020)</span></h3>
+      <ul><li><span>Transportation Research Part C</span><span class="k">1.3 / year</span></li><li><span>IEEE Transactions on Intelligent Transportation Systems</span><span class="k">1.0 / year</span></li><li><span>Journal of Intelligent Transportation Systems</span><span class="k">0.5 / year</span></li><li><span>Data Science for Transportation</span><span class="k">0.5 / year</span></li><li><span>Transportation Letters</span><span class="y">occasionally</span></li><li><span>Transportmetrica A</span><span class="y">occasionally</span></li><li><span>Journal of Advanced Transportation</span><span class="y">occasionally</span></li><li><span>PLOS ONE</span><span class="y">occasionally</span></li><li><span>Open Research Europe</span><span class="y">occasionally</span></li><li><span>IEEE Transactions on Consumer Electronics</span><span class="y">occasionally</span></li></ul></div><div><h3>Conference programme committees</h3>
+      <ul><li><span>hEART<br><span class="muted small">Scientific committee and reviewer</span></span><span class="y">2026</span></li><li><span>INSTR (International Symposium on Transport Network Resilience)<br><span class="muted small">Reviewer</span></span><span class="y">2026</span></li><li><span>Transportation Research Board<br><span class="muted small">Reviewer</span></span><span class="y">2020–2025</span></li><li><span>Part C Conference<br><span class="muted small">Reviewer</span></span><span class="y">2024</span></li><li><span>Traffic and Granular Flow<br><span class="muted small">Reviewer</span></span><span class="y">2024</span></li><li><span>IEEE MT-ITS<br><span class="muted small">Reviewer</span></span><span class="y">2023</span></li><li><span>RJCIA<br><span class="muted small">Scientific committee and reviewer</span></span><span class="y">2022</span></li><li><span>TRISTAN<br><span class="muted small">Reviewer</span></span><span class="y">2022</span></li><li><span>RFTM<br><span class="muted small">Reviewer</span></span><span class="y">2021</span></li><li><span>hEART<br><span class="muted small">Reviewer</span></span><span class="y">2020</span></li></ul></div>    <div>
+<h3>Awards</h3>
+      <ul><li><span>Co-laureate, international PhD thesis award, ABERTIS International Chair</span><span class="y">2017</span></li><li><span>Co-laureate, French PhD thesis award, ABERTIS France Chair</span><span class="y">2017</span></li><li><span>Laureate, international Master&#39;s thesis award, ABERTIS International Chair</span><span class="y">2014</span></li><li><span>Laureate, French Master&#39;s thesis award, ABERTIS France Chair</span><span class="y">2014</span></li></ul><h3 style="margin-top:28px">Juries</h3>
+      <ul><li><span>Research Master&#39;s juries <span class="muted small">(2020–2026)</span></span><span class="k">8</span></li><li><span>Final-year engineering project juries <span class="muted small">(2019–2026)</span></span><span class="k">13</span></li><li><span>Engineering internship juries (ENTPE, M1) <span class="muted small">(2021–2026)</span></span><span class="k">8</span></li></ul><h3 style="margin-top:28px">Outreach</h3>
+      <ul><li><span>&#34;Gestion intelligente de la mobilité&#34; (Smart mobility management), Aménagement &amp; Territoires, no. 53</span><span class="y">2014</span></li><li><span>&#34;Flux de circulation : Bluetooth, une technologie aux dents longues !&#34; (Traffic flows and Bluetooth), Transports, no. 486</span><span class="y">2014</span></li></ul>    </div>
+<div class="full"><h3>Expertise and consulting</h3>
+      <div class="xp"><div><b>BdDM</b> <span class="muted small">2018–2020</span><br>Market analysis and proof of concept for a shared mobility database covering Auvergne-Rhône-Alpes<br><span class="muted small">Cerema Centre-Est</span></div><div><b>MMR</b> <span class="muted small">2018–2020</span><br>Client-side technical assistance for the development and assessment of the Regional Multimodal Model<br><span class="muted small">Région Auvergne-Rhône-Alpes</span></div><div><b>MMT</b> <span class="muted small">2017–2019</span><br>Expertise and client-side assistance for the update of the Geneva cross-border multimodal model<br><span class="muted small">GLCT (Groupement local de coopération transfrontalière)</span></div><div><b>Pont de La Charité-sur-Loire</b> <span class="muted small">2017</span><br>Sensitivity analysis and signal plan design for alternating one-way traffic<br><span class="muted small">DIR Centre-Est</span></div></div></div>  </div>
+</div></section>
+
+<style>
+.cvband{background:var(--p);color:#fff;border-top:4px solid var(--a)}
+.cvband .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.cvband h2{margin:0 0 6px;color:#fff}
+.cvband p{margin:0;opacity:.85;max-width:52ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--a);color:var(--p)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn:hover{filter:brightness(1.06)}.btn.ghost:hover{border-color:var(--a)}
+</style>
+<section class="band cvband" id="cv"><div class="wrap">
+  <div><h2>Curriculum vitae</h2><p>Generated from the same data as this page, publications included.</p></div>
+  <div class="btns">
+<a class="btn" href="../CV_Pierre-Antoine_Laharotte_EN.pdf">Download CV (PDF)</a>    <a class="btn ghost" href="../CV_Pierre-Antoine_Laharotte_EN.docx">Download CV (Word)</a>
+    <a class="btn ghost" href="cv.html">Printable version</a>
+  </div>
+</div></section>
+
+<style>
+.foot{padding:28px max(5vw,18px);font-size:14px;color:var(--muted)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.foot img{height:36px;width:auto;display:block}
+:root[data-theme=dark] .foot img{filter:brightness(0) invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .foot img{filter:brightness(0) invert(1)}}
+</style>
+<footer class="foot"><div class="wrap">
+<a href="https://emob-lab.eu" rel="noopener"><img src="../assets/logos/emob-lab.png" alt="EMob-Lab, Energy &amp; Mobility Laboratory"></a>  <span>Pierre-Antoine Laharotte, 2026. Page updated on December 5, 2026.</span>
+</div></footer>
+
+<script>
+{
+  for (const c of document.querySelectorAll('table.stack')) {
+    const heads = [...c.querySelectorAll('thead th')].map(th => th.textContent);
+    if (heads.length) for (const tr of c.tBodies[0].rows) [...tr.cells].forEach((td, i) => td.dataset.l = heads[i] || '');
+  }
+  const btns = [...document.querySelectorAll('.tools button')];
+  const q = document.getElementById('q');
+  const items = [...document.querySelectorAll('.pub')];
+  const years = [...document.querySelectorAll('.year')];
+  const none = document.getElementById('none');
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const text = new Map(items.map(li => [li, norm(li.textContent)]));
+  let group = '';
+  const apply = () => {
+    const term = norm(q.value.trim());
+    let shown = 0;
+    for (const li of items) {
+      const ok = (!group || li.dataset.g === group) && (!term || text.get(li).includes(term));
+      li.hidden = !ok; if (ok) shown++;
+    }
+    for (const y of years) y.hidden = !y.querySelector('.pub:not([hidden])');
+    none.hidden = shown > 0;
+  };
+  for (const b of btns) b.addEventListener('click', () => {
+    group = b.dataset.g;
+    for (const o of btns) o.setAttribute('aria-pressed', String(o === b));
+    apply();
+  });
+  q.addEventListener('input', apply);
+}
+</script>
+</body>
+</html>
